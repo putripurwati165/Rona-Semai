@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RONA SEMAI — Katalog Produk Kreatif & Alam</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        rona: {
+                            pink: '#F472B6',
+                            purple: '#A855F7',
+                            yellow: '#FACC15',
+                            green: '#4ADE80',
+                            cream: '#FFFDF9'
+                        }
+                    },
+                    animation: {
+                        'page-enter': 'pageEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        pageEnter: {
+                            '0%': { opacity: '0', transform: 'translateY(12px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-rona-cream text-slate-800 antialiased selection:bg-pink-200 selection:text-purple-900 overflow-x-hidden min-h-screen flex flex-col">
+
+    <!-- Latar Belakang Gradasi Dekoratif Mengambang -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-gradient-to-tr from-pink-300/40 via-purple-300/30 to-transparent blur-3xl"></div>
+        <div class="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-gradient-to-bl from-yellow-200/50 via-green-200/40 to-transparent blur-3xl"></div>
+        <div class="absolute -bottom-32 left-1/4 w-[32rem] h-[32rem] rounded-full bg-gradient-to-tr from-green-200/40 via-pink-200/30 to-yellow-100/40 blur-3xl"></div>
+    </div>
+
+    <!-- Navigasi Utama -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 border-b border-pink-100/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Brand -->
+                <button onclick="navigateTo('beranda')" class="flex items-center gap-3 group text-left">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-pink-500 via-purple-500 to-yellow-400 p-0.5 shadow-md group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-white rounded-[14px] flex items-center justify-center">
+                            <i data-lucide="sprout" class="w-5 h-5 text-emerald-500"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-xl tracking-tight bg-gradient-to-r from-pink-600 via-purple-600 to-emerald-600 bg-clip-text text-transparent">
+                            RONA SEMAI
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Menu Navigasi Desktop (Per Halaman) -->
+                <nav class="hidden md:flex items-center gap-2 bg-slate-100/70 p-1.5 rounded-2xl border border-pink-100/60">
+                    <button onclick="navigateTo('beranda')" data-nav="beranda" class="nav-link px-5 py-2 rounded-xl text-sm font-semibold transition-all">
+                        PRODUCT
+                    </button>
+                    <button onclick="navigateTo('about')" data-nav="about" class="nav-link px-5 py-2 rounded-xl text-sm font-semibold transition-all">
+                        ABOUT
+                    </button>
+                </nav>
+
+                <!-- Tombol Keranjang & Aksi -->
+                <div class="flex items-center gap-2.5">
+                    <button onclick="toggleCartDrawer()" class="relative p-3 rounded-2xl bg-gradient-to-r from-pink-50 to-purple-50 hover:from-pink-100 hover:to-purple-100 text-purple-700 border border-pink-200/60 transition-all shadow-sm" title="Keranjang Belanja">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 text-white text-[11px] font-bold flex items-center justify-center shadow">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu Navigasi Mobile (Tab Bar) -->
+            <div class="flex md:hidden items-center justify-between gap-2 pb-3">
+                <button onclick="navigateTo('beranda')" data-nav="beranda" class="nav-link-mobile flex-1 py-2 px-3 rounded-xl text-xs font-semibold text-center whitespace-nowrap transition-all">
+                    PRODUCT
+                </button>
+                <button onclick="navigateTo('about')" data-nav="about" class="nav-link-mobile flex-1 py-2 px-3 rounded-xl text-xs font-semibold text-center whitespace-nowrap transition-all">
+                    ABOUT
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Kontainer Utama Multi-Halaman -->
+    <main class="flex-1 flex flex-col justify-center">
+
+        <!-- ================= HALAMAN 1: HOME ================= -->
+        <section id="page-beranda" class="page-view animate-page-enter py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+            <div class="rounded-[2.5rem] p-8 sm:p-12 lg:p-16 bg-gradient-to-br from-pink-100/80 via-purple-100/70 to-emerald-100/80 border border-white shadow-xl relative overflow-hidden">
+                <!-- Aksen Lingkaran Gradasi Kuning-Hijau -->
+                <div class="absolute -right-16 -bottom-16 w-80 h-80 rounded-full bg-gradient-to-tr from-yellow-300/50 to-emerald-300/50 blur-2xl pointer-events-none"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-pink-200 text-xs font-semibold text-purple-700 shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-gradient-to-r from-pink-500 to-emerald-500 animate-pulse"></span>
+                            Inovasi Kalender • Kertas Daur Ulang Bertabur Benih Hidup
+                        </div>
+                        
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-slate-900">
+                            Time Passes, <br>
+                            <span class="bg-gradient-to-r from-pink-600 via-purple-600 via-amber-500 to-emerald-600 bg-clip-text text-transparent">
+                                Beauty Blooms
+                            </span>
+                        </h1>
+                        
+                        <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+                            <strong>RONA SEMAI</strong> adalah <em>seed paper calender</em> berbahan kertas daur ulang yang disematkan benih bunga krokot di setiap lembarnya
+                        </p>
+                        
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <button type="button" onclick="orderNow(1)" class="cursor-pointer relative z-20 px-7 py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-r from-pink-500 via-purple-600 to-emerald-500 hover:shadow-lg hover:shadow-pink-200 active:scale-95 transition-all flex items-center gap-2">
+                                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                                Pesan Sekarang — Rp 25.000
+                            </button>
+                        </div>
+
+                        <!-- Statistik Singkat -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/60 max-w-xl items-end">
+                            <div>
+                                <p class="font-serif italic text-sm sm:text-base lg:text-[17px] font-bold text-pink-600 whitespace-nowrap leading-tight">Portulaca Grandiflora</p>
+                                <p class="text-xs text-slate-600 font-medium mt-1">Original Seeds</p>
+                            </div>
+                            <div>
+                                <p class="font-serif text-sm sm:text-base lg:text-[17px] font-bold text-purple-600 leading-tight">90%</p>
+                                <p class="text-xs text-slate-600 font-medium mt-1">Zero-Waste & Waterproof</p>
+                            </div>
+                            <div>
+                                <p class="font-serif text-sm sm:text-base lg:text-[17px] font-bold text-emerald-600 leading-tight">12 Sheets</p>
+                                <p class="text-xs text-slate-600 font-medium mt-1">Desk Calendar</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Sorotan Produk Tunggal: RONA SEMAI -->
+                    <div class="lg:col-span-5">
+                        <div onclick="openProductModal(1)" class="cursor-pointer bg-white/90 backdrop-blur-md p-5 rounded-[2rem] border border-white shadow-lg transform lg:rotate-2 hover:rotate-0 transition-transform duration-300">
+                            <div class="relative rounded-2xl overflow-hidden aspect-[4/3] mb-4 bg-gradient-to-tr from-pink-200 via-yellow-100 to-emerald-200">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80" 
+                                    onerror="this.src='https://placehold.co/800x600/F472B6/FFFFFF?text=RONA+SEMAI'"
+                                    alt="Kalender Kertas Benih Bunga Krokot RONA SEMAI" 
+                                    class="w-full h-full object-cover"
+                                >
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-yellow-300 text-slate-900 shadow">
+                                    Calendar Seed Paper
+                                </span>
+                            </div>
+                            <div class="flex items-start justify-between gap-4">
+                                <div>
+                                    <span class="text-xs font-semibold text-purple-600 uppercase tracking-wider">Benih Bunga Krokot</span>
+                                    <h3 class="font-serif text-xl font-bold text-slate-800">RONA SEMAI</h3>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <span class="block text-[11px] text-slate-400">Harga</span>
+                                    <span class="font-bold text-lg text-emerald-600">Rp 25.000</span>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-purple-600 font-semibold">
+                                <span>Klik untuk lihat detail produk</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HALAMAN 2: ABOUT & CONTACT PERSON ================= -->
+        <section id="page-about" class="page-view hidden animate-page-enter py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full">
+            <!-- Header Halaman About -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest bg-gradient-to-r from-pink-600 via-purple-600 to-emerald-600 bg-clip-text text-transparent">
+                    Tentang
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mt-2">
+                    RONA SEMAI
+                </h2>
+            </div>
+
+            <!-- Grid Cerita Brand & Keunggulan -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+                <!-- Kartu Cerita Utama -->
+                <div class="lg:col-span-7 bg-white/90 backdrop-blur-sm rounded-[2rem] p-8 sm:p-10 border border-pink-100 shadow-lg flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-pink-50 via-purple-50 to-emerald-50 border border-pink-200/60 text-xs font-semibold text-purple-700">
+                            <i data-lucide="leaf" class="w-3.5 h-3.5 text-emerald-500"></i>
+                            Zero-Waste Stationery & Portulaca Grandiflora Seeds
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">
+                            Dari Lembaran Waktu Menjadi Mekarnya Bunga Krokot
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                            Rona Semai merupakan kalender ramah lingkungan berbahan <em>seed paper</em> yang mengandung benih tanaman krokot. Tidak hanya berfungsi sebagai petunjuk tanggal dan hari, setiap lembar kalender dapat ditanam kembali setelah masa penggunaannya berakhir. Dengan desain yang menarik dan benih krokot yang mudah dirawat, Rona Semai menghadirkan perpaduan antara fungsi, keindahan, dan kepedulian lingkungan dalam satu produk.
+                        </p>
+                    </div>
+
+                    <!-- 3 Langkah Menanam -->
+                    <div class="grid grid-cols-3 gap-3 pt-6 mt-6 border-t border-slate-100">
+                        <div class="p-3.5 rounded-2xl bg-pink-50/70 border border-pink-100 text-center">
+                            <span class="w-7 h-7 mx-auto mb-2 rounded-full bg-pink-500 text-white text-xs font-bold flex items-center justify-center">1</span>
+                            <p class="text-xs font-bold text-slate-800">Sobek & Rendam</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Basahi kertas setelah bulan berakhir</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-yellow-50/70 border border-yellow-100 text-center">
+                            <span class="w-7 h-7 mx-auto mb-2 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center">2</span>
+                            <p class="text-xs font-bold text-slate-800">Tanam di Tanah</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Tutup tipis dengan tanah</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-100 text-center">
+                            <span class="w-7 h-7 mx-auto mb-2 rounded-full bg-emerald-500 text-white text-xs font-bold flex items-center justify-center">3</span>
+                            <p class="text-xs font-bold text-slate-800">Siram & Mekar</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Tunas tumbuh dalam 7–14 hari</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu Contact Person (CP) -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-pink-500 via-purple-600 to-emerald-500 rounded-[2rem] p-1 shadow-xl">
+                    <div class="bg-white/95 backdrop-blur-md rounded-[1.85rem] p-8 h-full flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-pink-600">
+                                Hubungi Kami
+                            </span>
+                            <h3 class="font-serif text-2xl font-bold text-slate-900 mt-1">
+                                Contact Person
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">
+                                Dapatkan Informasi lebih lengkap melalui media sosial di bawah ini:
+                            </p>
+
+                            <!-- Daftar Kontak Person -->
+                            <div class="mt-6 space-y-3.5">
+                                <!-- CP 1: WhatsApp Admin -->
+                                <a href="https://wa.me/6283895179320?text=Halo%20RONA%20SEMAI,%20saya%20ingin%20bertanya%20seputar%20Calendar%20Seed%20Paper." target="_blank" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-emerald-50/80 hover:bg-emerald-100/80 border border-emerald-200/70 transition-all group">
+                                    <div class="w-11 h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                                        <i data-lucide="phone" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="min-w-0 flex-1">
+                                        <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 block">WhatsApp Official</span>
+                                        <span class="text-sm font-bold text-slate-900 block truncate">+62 838-9517-9320</span>
+                                    </div>
+                                    <i data-lucide="external-link" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                                </a>
+
+                                <!-- CP 2: Email -->
+                                <a href="mailto:ronasemai@gmail.com" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-purple-50/80 hover:bg-purple-100/80 border border-purple-200/70 transition-all group">
+                                    <div class="w-11 h-11 rounded-xl bg-purple-600 text-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                                        <i data-lucide="mail" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="min-w-0 flex-1">
+                                        <span class="text-[11px] font-semibold uppercase tracking-wider text-purple-700 block">EMAIL OFFICIAL</span>
+                                        <span class="text-sm font-bold text-slate-900 block truncate">ronasemai@gmail.com</span>
+                                    </div>
+                                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-purple-600 shrink-0"></i>
+                                </a>
+
+                                <!-- CP 3: Instagram -->
+                                <a href="https://instagram.com/wastinth.id" target="_blank" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-pink-50/80 hover:bg-pink-100/80 border border-pink-200/70 transition-all group">
+                                    <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-pink-500 to-amber-400 text-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="min-w-0 flex-1">
+                                        <span class="text-[11px] font-semibold uppercase tracking-wider text-pink-700 block">Instagram Katalog</span>
+                                        <span class="text-sm font-bold text-slate-900 block truncate">@wastinth.id</span>
+                                    </div>
+                                    <i data-lucide="external-link" class="w-4 h-4 text-pink-600 shrink-0"></i>
+                                </a>
+
+                                <!-- CP 4: Shopee -->
+                                <a href="https://shopee.co.id/ronasemai.store" target="_blank" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-orange-50/80 hover:bg-orange-100/80 border border-orange-200/70 transition-all group">
+                                    <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-orange-500 to-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="min-w-0 flex-1">
+                                        <span class="text-[11px] font-semibold uppercase tracking-wider text-orange-700 block">SHOPEE</span>
+                                        <span class="text-sm font-bold text-slate-900 block truncate">@ronasemai.store</span>
+                                    </div>
+                                    <i data-lucide="external-link" class="w-4 h-4 text-orange-600 shrink-0"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Detail Produk -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white rounded-[2rem] max-w-2xl w-full overflow-hidden shadow-2xl border border-pink-100 animate-[fadeIn_0.2s_ease-out]">
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <div class="relative aspect-square md:aspect-auto bg-gradient-to-br from-pink-100 via-purple-100 to-emerald-100">
+                    <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                    <button onclick="closeProductModal()" class="md:hidden absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 text-slate-800 flex items-center justify-center shadow">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div class="p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span id="modal-category" class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-700">Kategori</span>
+                            <button onclick="closeProductModal()" class="hidden md:flex w-8 h-8 rounded-full bg-slate-100 hover:bg-pink-100 text-slate-600 items-center justify-center transition-colors">
+                                <i data-lucide="x" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <h3 id="modal-title" class="font-serif text-2xl font-bold text-slate-900">Nama Produk</h3>
+                        <p id="modal-price" class="text-xl font-bold text-emerald-600 mt-1">Rp 0</p>
+                        
+                        <p id="modal-desc" class="hidden text-sm text-slate-600 mt-4 leading-relaxed"></p>
+
+                        <div class="mt-5 pt-4 border-t border-slate-100">
+                            <span class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Spesifikasi & Isi Paket:</span>
+                            <ul id="modal-specs" class="space-y-1.5 text-xs text-slate-600">
+                                <!-- Spesifikasi dirender dinamis -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 flex items-center gap-3">
+                        <button id="modal-add-btn" class="w-full py-3.5 px-5 rounded-2xl font-semibold text-white bg-gradient-to-r from-pink-500 via-purple-600 to-emerald-500 hover:opacity-95 shadow-md flex items-center justify-center gap-2 transition-all">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                            Tambah ke Keranjang
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drawer Keranjang Belanja -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-slate-900/40 backdrop-blur-xs">
+        <div class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col justify-between p-6">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-pink-100">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-pink-500 to-purple-500 text-white flex items-center justify-center">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-slate-900">Keranjang</h3>
+                    </div>
+                    <button onclick="toggleCartDrawer()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Daftar Item Keranjang -->
+                <div id="cart-items-container" class="mt-4 space-y-3 max-h-[60vh] overflow-y-auto pr-1">
+                    <!-- Item keranjang dirender dinamis -->
+                </div>
+            </div>
+
+            <!-- Footer Keranjang & Checkout -->
+            <div class="pt-4 border-t border-pink-100 space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm text-slate-500 font-medium">Estimasi Total</span>
+                    <span id="cart-total" class="text-xl font-bold bg-gradient-to-r from-pink-600 to-emerald-600 bg-clip-text text-transparent">Rp 0</span>
+                </div>
+                
+                <div>
+                    <button onclick="checkoutWhatsApp()" class="w-full py-3.5 px-4 rounded-2xl text-xs font-semibold text-white bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 shadow-md flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        Pesan via WA
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifikasi Toast Pengganti Alert -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-900 text-white text-sm font-medium shadow-xl">
+        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-pink-400 via-yellow-300 to-emerald-400"></span>
+        <span id="toast-message">Produk ditambahkan ke keranjang!</span>
+    </div>
+
+    <script>
+        // Data Produk Tunggal Calendar Seed Paper RONA SEMAI
+        const products = [
+            {
+                id: 1,
+                name: "RONA SEMAI",
+                category: "Seed Paper Calender • Portulaca Grandiflora",
+                price: 25000,
+                badge: "Edisi Utama",
+                badgeColor: "bg-yellow-300 text-slate-900",
+                image: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=600&q=80",
+                desc: "",
+                specs: [
+                    "12 lembar setiap kalender meja (ukuran A6)",
+                    "Mengandung benih bunga krokot hidup siap tanam",
+                    "Ditulis dengan tinta anti air dan ramah lingkungan",
+                    "Dilukis dengan cat air ramah lingkungan"
+                ]
+            }
+        ];
+
+        // State Aplikasi
+        let currentPage = 'beranda';
+        let cart = [];
+
+        // Navigasi Per Halaman (Multi-Page View)
+        function navigateTo(pageId) {
+            currentPage = pageId;
+
+            // Sembunyikan semua halaman
+            document.querySelectorAll('.page-view').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // Tampilkan halaman tujuan
+            const targetPage = document.getElementById(`page-${pageId}`);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                // Picu ulang animasi masuk halaman
+                targetPage.classList.remove('animate-page-enter');
+                void targetPage.offsetWidth;
+                targetPage.classList.add('animate-page-enter');
+            }
+
+            // Perbarui gaya tombol aktif pada Desktop Nav
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                if (btn.dataset.nav === pageId) {
+                    btn.className = 'nav-link px-5 py-2 rounded-xl text-sm font-semibold transition-all bg-gradient-to-r from-pink-500 via-purple-600 to-emerald-500 text-white shadow-sm';
+                } else {
+                    btn.className = 'nav-link px-5 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-purple-700 hover:bg-white/70';
+                }
+            });
+
+            // Perbarui gaya tombol aktif pada Mobile Nav
+            document.querySelectorAll('.nav-link-mobile').forEach(btn => {
+                if (btn.dataset.nav === pageId) {
+                    btn.className = 'nav-link-mobile flex-1 py-2 px-3 rounded-xl text-xs font-semibold text-center whitespace-nowrap transition-all bg-gradient-to-r from-pink-500 via-purple-600 to-emerald-500 text-white shadow-sm';
+                } else {
+                    btn.className = 'nav-link-mobile flex-1 py-2 px-3 rounded-xl text-xs font-semibold text-center whitespace-nowrap transition-all bg-slate-100 text-slate-600 hover:bg-pink-50';
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        // Format Rupiah
+        function formatRupiah(angka) {
+            return 'Rp ' + angka.toLocaleString('id-ID');
+        }
+
+        // Modal Detail Produk
+        function openProductModal(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            document.getElementById('modal-img').src = product.image;
+            document.getElementById('modal-img').alt = product.name;
+            document.getElementById('modal-category').textContent = product.category;
+            document.getElementById('modal-title').textContent = product.name;
+            document.getElementById('modal-price').textContent = formatRupiah(product.price);
+            
+            const descEl = document.getElementById('modal-desc');
+            if (product.desc) {
+                descEl.textContent = product.desc;
+                descEl.classList.remove('hidden');
+            } else {
+                descEl.textContent = '';
+                descEl.classList.add('hidden');
+            }
+
+            const specsList = document.getElementById('modal-specs');
+            specsList.innerHTML = product.specs.map(spec => `
+                <li class="flex items-start gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+                    <span>${spec}</span>
+                </li>
+            `).join('');
+
+            const addBtn = document.getElementById('modal-add-btn');
+            addBtn.onclick = () => {
+                addToCart(product.id);
+                closeProductModal();
+            };
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Tutup modal saat klik area gelap di luar kotak
+        document.getElementById('product-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeProductModal();
+        });
+
+        // Manajemen Keranjang Belanja
+        function orderNow(id) {
+            addToCart(id);
+            const drawer = document.getElementById('cart-drawer');
+            if (drawer && drawer.classList.contains('hidden')) {
+                toggleCartDrawer();
+            }
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`"${product.name}" ditambahkan ke keranjang!`);
+        }
+
+        function changeQty(id, delta) {
+            const itemIndex = cart.findIndex(item => item.id === id);
+            if (itemIndex === -1) return;
+
+            cart[itemIndex].qty += delta;
+            if (cart[itemIndex].qty <= 0) {
+                cart.splice(itemIndex, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            document.getElementById('cart-badge').textContent = totalQty;
+            document.getElementById('cart-total').textContent = formatRupiah(totalPrice);
+
+            const container = document.getElementById('cart-items-container');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 px-4">
+                        <div class="w-14 h-14 rounded-2xl bg-pink-50 text-pink-500 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="sprout" class="w-7 h-7"></i>
+                        </div>
+                        <p class="font-semibold text-slate-700 text-sm">Keranjang masih kosong</p>
+                        <p class="text-xs text-slate-400 mt-1">Yuk pesan RONA SEMAI Calendar Seed Paper untuk mejamu!</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-pink-100/70">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-sm text-slate-800 truncate">${item.name}</h4>
+                            <p class="text-xs font-semibold text-emerald-600">${formatRupiah(item.price)}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-white border border-slate-200 text-slate-600 flex items-center justify-center hover:bg-pink-50">-</button>
+                                <span class="text-xs font-bold text-slate-800 w-5 text-center">${item.qty}</span>
+                                <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-white border border-slate-200 text-slate-600 flex items-center justify-center hover:bg-pink-50">+</button>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-bold text-slate-700">${formatRupiah(item.price * item.qty)}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            if (drawer.classList.contains('hidden')) {
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        document.getElementById('cart-drawer').addEventListener('click', function(e) {
+            if (e.target === this) toggleCartDrawer();
+        });
+
+        // Checkout Langsung ke WhatsApp
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                showToast('Tambahkan produk ke keranjang dulu ya!');
+                return;
+            }
+            const lines = cart.map((item, idx) => `${idx + 1}. ${item.name} (${item.qty}x) - ${formatRupiah(item.price * item.qty)}`);
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const message = `Halo RONA SEMAI! Saya ingin memesan Calendar Seed Paper:\n\n${lines.join('\n')}\n\nTotal Estimasi: *${formatRupiah(total)}*\n\nMohon info ketersediaan & ongkos kirimnya ya. Terima kasih!`;
+            const encoded = encodeURIComponent(message);
+            window.open(`https://wa.me/6283895179320?text=${encoded}`, '_blank');
+        }
+
+        // Notifikasi Toast
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2800);
+        }
+
+        // Inisialisasi Halaman
+        window.addEventListener('DOMContentLoaded', () => {
+            navigateTo('beranda');
+            updateCartUI();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
